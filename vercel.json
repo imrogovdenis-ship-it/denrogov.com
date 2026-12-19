@@ -1,0 +1,511 @@
+{
+  "$schema": "https://openapi.vercel.sh/vercel.json",
+  "framework": null,
+  "installCommand": "",
+  "buildCommand": "",
+  "outputDirectory": "deployed-public",
+  "routes": [
+    {
+      "src": "/(.*)",
+      "headers": {
+        "Strict-Transport-Security": "max-age=31536000; includeSubDomains",
+        "X-Frame-Options": "SAMEORIGIN",
+        "X-Content-Type-Options": "nosniff",
+        "Referrer-Policy": "strict-origin-when-cross-origin",
+        "Permissions-Policy": "camera=(), microphone=(), geolocation=()",
+        "Content-Security-Policy-Report-Only": "default-src 'self'; base-uri 'self'; object-src 'none'; frame-ancestors 'self'; form-action 'self' https://forms.tildacdn.com; script-src 'self' 'unsafe-inline' 'unsafe-eval' https://analytics.ai-class.tech https://mc.yandex.ru https://yastatic.net https://neo.tildacdn.com https://ws.tildacdn.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com https://neo.tildacdn.com; font-src 'self' data: https://fonts.gstatic.com https://neo.tildacdn.com; img-src 'self' data: https:; connect-src 'self' https://analytics.ai-class.tech https://mc.yandex.ru https://mc.yandex.com https://forms.tildacdn.com https://ws.tildacdn.com; frame-src https://mc.yandex.ru https://www.youtube.com https://youtube.com https://www.youtube-nocookie.com"
+      },
+      "continue": true
+    },
+    {
+      "src": "/(.*)\\.(jpg|jpeg|png|gif|webp|avif|svg|ico|css|js|woff2?|ttf|eot|mp4)",
+      "headers": {
+        "Cache-Control": "public, max-age=2592000, immutable"
+      },
+      "continue": true
+    },
+    {
+      "src": "/page137462456\\.html",
+      "status": 301,
+      "headers": {
+        "Location": "/"
+      }
+    },
+    {
+      "src": "/page100540816\\.html",
+      "status": 301,
+      "headers": {
+        "Location": "/"
+      }
+    },
+    {
+      "src": "/page47014073\\.html",
+      "status": 301,
+      "headers": {
+        "Location": "/old"
+      }
+    },
+    {
+      "src": "/page51691963\\.html",
+      "status": 301,
+      "headers": {
+        "Location": "/registration"
+      }
+    },
+    {
+      "src": "/page53959051\\.html",
+      "status": 301,
+      "headers": {
+        "Location": "/booking/15"
+      }
+    },
+    {
+      "src": "/page54052193\\.html",
+      "status": 301,
+      "headers": {
+        "Location": "/booking/30"
+      }
+    },
+    {
+      "src": "/page54052815\\.html",
+      "status": 301,
+      "headers": {
+        "Location": "/booking/60"
+      }
+    },
+    {
+      "src": "/page54052831\\.html",
+      "status": 301,
+      "headers": {
+        "Location": "/booking/90"
+      }
+    },
+    {
+      "src": "/page54053171\\.html",
+      "status": 301,
+      "headers": {
+        "Location": "/booking"
+      }
+    },
+    {
+      "src": "/page142046366\\.html",
+      "status": 301,
+      "headers": {
+        "Location": "/blog"
+      }
+    },
+    {
+      "src": "/page155347966\\.html",
+      "status": 301,
+      "headers": {
+        "Location": "/soglasie-na-rassylku"
+      }
+    },
+    {
+      "src": "/page155395206\\.html",
+      "status": 301,
+      "headers": {
+        "Location": "/soglasie-na-obrabotku-personalnyh-dannyh"
+      }
+    },
+    {
+      "src": "/page155395496\\.html",
+      "status": 301,
+      "headers": {
+        "Location": "/publichnaya-oferta"
+      }
+    },
+    {
+      "src": "/page155407586\\.html",
+      "status": 301,
+      "headers": {
+        "Location": "/politika-obrabotki-personalnyh-dannyh"
+      }
+    },
+    {
+      "src": "/page155407676\\.html",
+      "status": 301,
+      "headers": {
+        "Location": "/politika-ispolzovaniya-faylov-cookie"
+      }
+    },
+    {
+      "src": "/page155407766\\.html",
+      "status": 301,
+      "headers": {
+        "Location": "/tochka-vhoda"
+      }
+    },
+    {
+      "src": "/page155408376\\.html",
+      "status": 301,
+      "headers": {
+        "Location": "/ai-class"
+      }
+    },
+    {
+      "src": "/(htaccess|readme)\\.txt",
+      "status": 404,
+      "dest": "/404.html"
+    },
+    {
+      "src": "/(radar|mercado)(/.*)?",
+      "dest": "https://hooks.ai-class.tech/$1$2"
+    },
+    {
+      "src": "/audience-data/audience.json",
+      "dest": "https://hooks.ai-class.tech/audience-data/audience.json"
+    },
+    {
+      "src": "/booking/15/?",
+      "dest": "/page53959051.html"
+    },
+    {
+      "src": "/booking/30/?",
+      "dest": "/page54052193.html"
+    },
+    {
+      "src": "/booking/60/?",
+      "dest": "/page54052815.html"
+    },
+    {
+      "src": "/booking/90/?",
+      "dest": "/page54052831.html"
+    },
+    {
+      "src": "/booking/?",
+      "dest": "/page54053171.html"
+    },
+    {
+      "src": "/tochka-vhoda/?",
+      "dest": "/page155407766.html"
+    },
+    {
+      "src": "/ai-class/?",
+      "dest": "/page155408376.html"
+    },
+    {
+      "src": "/registration/?",
+      "dest": "/page51691963.html"
+    },
+    {
+      "src": "/old/?",
+      "dest": "/page47014073.html",
+      "headers": {
+        "X-Robots-Tag": "noindex, nofollow"
+      }
+    },
+    {
+      "src": "/soglasie-na-rassylku/?",
+      "dest": "/page155347966.html"
+    },
+    {
+      "src": "/soglasie-na-obrabotku-personalnyh-dannyh/?",
+      "dest": "/page155395206.html"
+    },
+    {
+      "src": "/publichnaya-oferta/?",
+      "dest": "/page155395496.html"
+    },
+    {
+      "src": "/politika-obrabotki-personalnyh-dannyh/?",
+      "dest": "/page155407586.html"
+    },
+    {
+      "src": "/politika-ispolzovaniya-faylov-cookie/?",
+      "dest": "/page155407676.html"
+    },
+    {
+      "src": "/blog/?",
+      "dest": "/page142046366.html"
+    },
+    {
+      "src": "/tpost/.*",
+      "status": 301,
+      "headers": {
+        "Location": "/blog"
+      }
+    },
+    {
+      "src": "/_rollback_robots_banner_cachebust_20260908/robots",
+      "status": 301,
+      "headers": {
+        "Location": "/_rollback_robots_banner_cachebust_20260908/robots/"
+      }
+    },
+    {
+      "src": "/_rollback_robots_reorder_banner_20260908/robots",
+      "status": 301,
+      "headers": {
+        "Location": "/_rollback_robots_reorder_banner_20260908/robots/"
+      }
+    },
+    {
+      "src": "/_rollback_robots_top_about_20260908/robots",
+      "status": 301,
+      "headers": {
+        "Location": "/_rollback_robots_top_about_20260908/robots/"
+      }
+    },
+    {
+      "src": "/audience",
+      "status": 301,
+      "headers": {
+        "Location": "/audience/"
+      }
+    },
+    {
+      "src": "/base",
+      "status": 301,
+      "headers": {
+        "Location": "/base/"
+      }
+    },
+    {
+      "src": "/base/yuan-geng-shekou",
+      "status": 301,
+      "headers": {
+        "Location": "/base/yuan-geng-shekou/"
+      }
+    },
+    {
+      "src": "/blog/ai-v-centre-kompanii",
+      "status": 301,
+      "headers": {
+        "Location": "/blog/ai-v-centre-kompanii/"
+      }
+    },
+    {
+      "src": "/blog/hermes-linear-vnutrenniy-loop-agentov",
+      "status": 301,
+      "headers": {
+        "Location": "/blog/hermes-linear-vnutrenniy-loop-agentov/"
+      }
+    },
+    {
+      "src": "/blog/kak-optimizirovat-sait-pod-ai-poisk-geo-seo-ai-assistent",
+      "status": 301,
+      "headers": {
+        "Location": "/blog/kak-optimizirovat-sait-pod-ai-poisk-geo-seo-ai-assistent/"
+      }
+    },
+    {
+      "src": "/blog/telegram-ai-analysis",
+      "status": 301,
+      "headers": {
+        "Location": "/blog/telegram-ai-analysis/"
+      }
+    },
+    {
+      "src": "/en",
+      "status": 301,
+      "headers": {
+        "Location": "/en/"
+      }
+    },
+    {
+      "src": "/en/audience",
+      "status": 301,
+      "headers": {
+        "Location": "/en/audience/"
+      }
+    },
+    {
+      "src": "/en/booking",
+      "status": 301,
+      "headers": {
+        "Location": "/en/booking/"
+      }
+    },
+    {
+      "src": "/en/booking/15",
+      "status": 301,
+      "headers": {
+        "Location": "/en/booking/15/"
+      }
+    },
+    {
+      "src": "/en/booking/30",
+      "status": 301,
+      "headers": {
+        "Location": "/en/booking/30/"
+      }
+    },
+    {
+      "src": "/en/booking/60",
+      "status": 301,
+      "headers": {
+        "Location": "/en/booking/60/"
+      }
+    },
+    {
+      "src": "/en/booking/90",
+      "status": 301,
+      "headers": {
+        "Location": "/en/booking/90/"
+      }
+    },
+    {
+      "src": "/en/registration",
+      "status": 301,
+      "headers": {
+        "Location": "/en/registration/"
+      }
+    },
+    {
+      "src": "/english",
+      "status": 301,
+      "headers": {
+        "Location": "/english/"
+      }
+    },
+    {
+      "src": "/es",
+      "status": 301,
+      "headers": {
+        "Location": "/es/"
+      }
+    },
+    {
+      "src": "/es/audience",
+      "status": 301,
+      "headers": {
+        "Location": "/es/audience/"
+      }
+    },
+    {
+      "src": "/es/booking",
+      "status": 301,
+      "headers": {
+        "Location": "/es/booking/"
+      }
+    },
+    {
+      "src": "/es/booking/15",
+      "status": 301,
+      "headers": {
+        "Location": "/es/booking/15/"
+      }
+    },
+    {
+      "src": "/es/booking/30",
+      "status": 301,
+      "headers": {
+        "Location": "/es/booking/30/"
+      }
+    },
+    {
+      "src": "/es/booking/60",
+      "status": 301,
+      "headers": {
+        "Location": "/es/booking/60/"
+      }
+    },
+    {
+      "src": "/es/booking/90",
+      "status": 301,
+      "headers": {
+        "Location": "/es/booking/90/"
+      }
+    },
+    {
+      "src": "/es/registration",
+      "status": 301,
+      "headers": {
+        "Location": "/es/registration/"
+      }
+    },
+    {
+      "src": "/robots",
+      "status": 301,
+      "headers": {
+        "Location": "/robots/"
+      }
+    },
+    {
+      "src": "/skazki",
+      "status": 301,
+      "headers": {
+        "Location": "/skazki/"
+      }
+    },
+    {
+      "src": "/slots",
+      "status": 301,
+      "headers": {
+        "Location": "/slots/"
+      }
+    },
+    {
+      "src": "/zh",
+      "status": 301,
+      "headers": {
+        "Location": "/zh/"
+      }
+    },
+    {
+      "src": "/zh/audience",
+      "status": 301,
+      "headers": {
+        "Location": "/zh/audience/"
+      }
+    },
+    {
+      "src": "/zh/booking",
+      "status": 301,
+      "headers": {
+        "Location": "/zh/booking/"
+      }
+    },
+    {
+      "src": "/zh/booking/15",
+      "status": 301,
+      "headers": {
+        "Location": "/zh/booking/15/"
+      }
+    },
+    {
+      "src": "/zh/booking/30",
+      "status": 301,
+      "headers": {
+        "Location": "/zh/booking/30/"
+      }
+    },
+    {
+      "src": "/zh/booking/60",
+      "status": 301,
+      "headers": {
+        "Location": "/zh/booking/60/"
+      }
+    },
+    {
+      "src": "/zh/booking/90",
+      "status": 301,
+      "headers": {
+        "Location": "/zh/booking/90/"
+      }
+    },
+    {
+      "src": "/zh/registration",
+      "status": 301,
+      "headers": {
+        "Location": "/zh/registration/"
+      }
+    },
+    {
+      "handle": "filesystem"
+    },
+    {
+      "src": "/blog/.*",
+      "status": 301,
+      "headers": {
+        "Location": "/blog"
+      }
+    },
+    {
+      "src": "/.*",
+      "status": 404,
+      "dest": "/404.html"
+    }
+  ]
+}
