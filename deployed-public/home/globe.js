@@ -186,6 +186,7 @@ function flat(canvas){
   };
 }
 /* state(now) возвращает геометрию кадра в CSS-пикселях; null пропускает кадр */
+let cap=1.5; /* найденный предел устройства общий для обоих глобусов */
 export function mount(canvas,state){
   const reduce=matchMedia('(prefers-reduced-motion: reduce)');
   let draw,scale=Math.min(devicePixelRatio||1,1.5,Math.sqrt(1.5e6/Math.max(1,canvas.clientWidth*canvas.clientHeight))),on=false,raf=0,last=0,slow=0,lastScroll=0;
@@ -196,8 +197,8 @@ export function mount(canvas,state){
     const moving=now-lastScroll<400,gap=now-last;
     if(moving||gap>=30||reduce.matches){
       /* Слабое устройство: снижаем разрешение, а не плавность */
-      if(moving&&gap<250){slow=slow*.85+(gap>24?.15:0);if(slow>.6&&scale>.5){scale=Math.max(.5,scale*.78);slow=0}}
-      last=now;
+      if(moving&&gap<250){slow=slow*.85+(gap>24?.15:0);if(slow>.6&&scale>.5){cap=scale=Math.max(.5,scale*.78);slow=0}}
+      last=now;scale=Math.min(scale,cap);
       const s=state(now),w=Math.round(canvas.clientWidth*scale),h=Math.round(canvas.clientHeight*scale);
       if(s&&w&&h){
         if(canvas.width!==w||canvas.height!==h){canvas.width=w;canvas.height=h}

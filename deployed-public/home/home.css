@@ -247,6 +247,7 @@ footer a:hover{text-decoration:underline}
   .firms li{grid-template-columns:64px 1fr}
   .firms img{width:64px;height:64px}
   .firms h3{font-size:32px;margin-bottom:6px}
+  .about h2{font-size:min(9.7vw,64px)}
   .about img{justify-self:start;max-width:58vw;order:-1}
   .route{display:block}
   .orb{height:50svh;top:0;z-index:1;background:linear-gradient(var(--navy) 88%,transparent)}
