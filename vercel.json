@@ -353,6 +353,21 @@
       }
     },
     {
+      "src": "/center",
+      "status": 301,
+      "headers": {
+        "Location": "/center/"
+      }
+    },
+    {
+      "src": "/center/(.*)",
+      "headers": {
+        "X-Robots-Tag": "noindex, nofollow",
+        "Cache-Control": "no-cache"
+      },
+      "continue": true
+    },
+    {
       "src": "/english",
       "status": 301,
       "headers": {
