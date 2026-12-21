@@ -76,9 +76,6 @@ p{text-wrap:pretty}
 .name span{will-change:transform}
 .denis{position:absolute;z-index:2;left:51.9%;top:clamp(64px,8svh,96px);width:min(47vw,64svh);margin-left:calc(min(47vw,64svh)*-.497);aspect-ratio:1046/1216;will-change:transform,opacity;pointer-events:none;transform-origin:50% 70%}
 .denis img{width:100%;height:100%}
-/* Свет планеты на рубашке: слой поверх снимка, сам снимок не изменен */
-.denis i{position:absolute;inset:0;background:linear-gradient(0deg,rgba(80,177,249,.95) 12%,rgba(80,177,249,.42) 38%,transparent 62%);mix-blend-mode:multiply;
-  -webkit-mask:url(img/denis-640.webp) 0 0/100% 100%;mask:url(img/denis-640.webp) 0 0/100% 100%}
 .planet{position:absolute;inset:0;z-index:3;width:100%;height:100%;touch-action:pan-y;cursor:grab}
 .planet:active{cursor:grabbing}
 .shade{position:absolute;z-index:4;inset:auto 0 0;height:56%;pointer-events:none;background:radial-gradient(62% 92% at 0 100%,var(--navy) 42%,rgba(11,18,32,.72) 66%,transparent),radial-gradient(56% 74% at 100% 100%,var(--navy) 36%,rgba(11,18,32,.72) 62%,transparent),linear-gradient(0deg,var(--navy) 2%,transparent 34%)}

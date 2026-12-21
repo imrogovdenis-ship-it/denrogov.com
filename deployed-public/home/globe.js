@@ -15,7 +15,9 @@ const FRAG=`
  uniform vec3 c0,c1,c2;
  uniform vec2 ctr;
  uniform vec4 focus;
+ uniform float back;
  uniform float hotIdx,body;
+ uniform vec4 arc[3];
  uniform highp sampler2D landTex;
  out vec4 color;
  vec2 dotAt(vec3 w,float aw) {
@@ -68,8 +70,10 @@ vec4 shade(vec2 uv) {
     vec3 bodyC = mix(vec3(0.030, 0.058, 0.115), vec3(0.050, 0.105, 0.205), lit) + accent * fres * 0.5;
     float aw = 0.9 / R / max(z, 0.22);
 
-    vec2 db = dotAt(wb, aw);
-    bodyC = bodyC + pale * (db.x * db.y * 0.15);
+    if (back > 0.5) {
+      vec2 db = dotAt(wb, aw);
+      bodyC = bodyC + pale * (db.x * db.y * 0.15);
+    }
 
     vec2 df = dotAt(wf, aw);
     vec3 landCol = mix(accent, vec3(0.86, 0.95, 1.0), lit * 0.75);
@@ -82,14 +86,15 @@ vec4 shade(vec2 uv) {
     for (int i = 0; i < 3; i++) {
       vec3 A = city[i].xyz;
       vec3 B = city[i + 1].xyz;
-      vec3 nrm = normalize(cross(A, B));
+      vec3 nrm = arc[i].xyz;
       float dist = abs(dot(wf, nrm));
+      if (dist > 0.036) { continue; }
       float wa = dot(cross(A, wf), nrm);
       float wc = dot(cross(wf, B), nrm);
       float inside = step(0.0, wa) * step(0.0, wc);
       float lw = 0.0055;
       float ln = (1.0 - smoothstep(lw - aw, lw + aw, dist)) * inside;
-      float total = acos(clamp(dot(A, B), -1.0, 1.0));
+      float total = arc[i].w;
       float s = atan(wa, dot(A, wf)) / total;
       float hd = fract(t * 0.22 - float(i) * 0.33) * 1.3;
       float dd = hd - s;
@@ -115,6 +120,7 @@ vec4 shade(vec2 uv) {
     vec3 v = c0.xyz * c.x + c1.xyz * c.y + c2.xyz * c.z;
     float vis = smoothstep(-0.02, 0.18, v.z);
     float d = length(p - v.xy);
+    if (d > 0.17) { continue; }
     float hot = c.w;
     float rc = mix(0.017, 0.025, hot);
     float ph = fract(t * mix(0.45, 0.7, hot) + float(k) * 0.27);
@@ -148,14 +154,20 @@ function webgl(gl){
   gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_MIN_FILTER,gl.NEAREST);
   gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_MAG_FILTER,gl.NEAREST);
   gl.texImage2D(gl.TEXTURE_2D,0,gl.R8,W,H,0,gl.RED,gl.UNSIGNED_BYTE,cells);
-  const u={};for(const k of ['res','ctr','c0','c1','c2','focus','hotIdx','body'])u[k]=gl.getUniformLocation(prog,k);
+  const u={};for(const k of ['res','ctr','c0','c1','c2','focus','hotIdx','body','back'])u[k]=gl.getUniformLocation(prog,k);
   gl.uniform4fv(gl.getUniformLocation(prog,'city[0]'),cities.flatMap(c=>[...c,0]));
+  /* Дуги маршрута считаются один раз, а не в каждом пикселе */
+  gl.uniform4fv(gl.getUniformLocation(prog,'arc[0]'),[0,1,2].flatMap(i=>{const[a,b]=[cities[i],cities[i+1]],n=[a[1]*b[2]-a[2]*b[1],a[2]*b[0]-a[0]*b[2],a[0]*b[1]-a[1]*b[0]],l=Math.hypot(...n);
+    return[...n.map(v=>v/l),Math.acos(a[0]*b[0]+a[1]*b[1]+a[2]*b[2])]}));
+  gl.enable(gl.SCISSOR_TEST);
   return(w,h,s)=>{
     const a=Math.cos(s.yaw),b=Math.sin(s.yaw),c=Math.cos(s.tilt),d=Math.sin(s.tilt),f=s.focus||[0,0,0];
-    gl.viewport(0,0,w,h);
+    gl.viewport(0,0,w,h);gl.scissor(0,0,w,h);gl.clear(gl.COLOR_BUFFER_BIT);
+    const q=s.R*1.5,x0=Math.max(0,Math.floor(s.cx-q)),y0=Math.max(0,Math.floor(h-s.cy-q));
+    gl.scissor(x0,y0,Math.max(0,Math.min(w,Math.ceil(s.cx+q))-x0),Math.max(0,Math.min(h,Math.ceil(h-s.cy+q))-y0));
     gl.uniform4f(u.res,w,h,s.R,s.t);gl.uniform2f(u.ctr,s.cx,s.cy);
     gl.uniform3f(u.c0,a,d*b,-c*b);gl.uniform3f(u.c1,0,c,d);gl.uniform3f(u.c2,b,-d*a,c*a);
-    gl.uniform4f(u.focus,f[0],f[1],f[2],s.focus?1:0);gl.uniform1f(u.hotIdx,s.hot??-1);gl.uniform1f(u.body,s.body??.985);
+    gl.uniform4f(u.focus,f[0],f[1],f[2],s.focus?1:0);gl.uniform1f(u.hotIdx,s.hot??-1);gl.uniform1f(u.body,s.body??.985);gl.uniform1f(u.back,s.back?1:0);
     gl.drawArrays(gl.TRIANGLES,0,3);
   };
 }
@@ -176,7 +188,7 @@ function flat(canvas){
 /* state(now) возвращает геометрию кадра в CSS-пикселях; null пропускает кадр */
 export function mount(canvas,state){
   const reduce=matchMedia('(prefers-reduced-motion: reduce)');
-  let draw,scale=Math.min(devicePixelRatio||1,1.75),on=false,raf=0,last=0,slow=0,lastScroll=0;
+  let draw,scale=Math.min(devicePixelRatio||1,1.5),on=false,raf=0,last=0,slow=0,lastScroll=0;
   const gl=canvas.getContext('webgl2',{alpha:true,premultipliedAlpha:false,antialias:false,powerPreference:'high-performance'});
   try{draw=gl?webgl(gl):flat(canvas)}catch(e){console.warn('Глобус: упрощенный режим',e);const c=canvas.cloneNode();canvas.replaceWith(c);canvas=c;draw=flat(c)}
   const frame=now=>{
@@ -184,7 +196,7 @@ export function mount(canvas,state){
     const moving=now-lastScroll<400,gap=now-last;
     if(moving||gap>=30||reduce.matches){
       /* Слабое устройство: снижаем разрешение, а не плавность */
-      if(moving&&gap<250){slow=slow*.9+(gap>26?.1:0);if(slow>.6&&scale>.8){scale*=.8;slow=0}}
+      if(moving&&gap<250){slow=slow*.85+(gap>24?.15:0);if(slow>.6&&scale>.6){scale=Math.max(.6,scale*.78);slow=0}}
       last=now;
       const s=state(now),w=Math.round(canvas.clientWidth*scale),h=Math.round(canvas.clientHeight*scale);
       if(s&&w&&h){

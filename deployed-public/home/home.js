@@ -1,4 +1,4 @@
-import{mount,drag,project,cities,vec}from'./globe.js?v=2';
+import{mount,drag,project,cities,vec}from'./globe.js?v=3';
 const $=(s,r=document)=>r.querySelector(s),$$=(s,r=document)=>[...r.querySelectorAll(s)];
 const clamp=(v,a=0,b=1)=>Math.min(b,Math.max(a,v)),mix=(a,b,t)=>a+(b-a)*t,ease=t=>t*t*(3-2*t),rad=Math.PI/180;
 const phone=matchMedia('(max-width:820px)');
@@ -24,7 +24,7 @@ const phone=matchMedia('(max-width:820px)');
     pins.forEach((el,i)=>{const v=project(cities[i],yaw,tilt),x=cx+v[0]*R,y=cy-v[1]*R;
       const show=(i===3?1:clamp((p-.6)/.25))*clamp((v[2]-.12)/.2)*(x<w-120?1:0);
       el.style.opacity=show;el.style.transform=`translate(${x+R*(i===3?.03:.02)+9}px,${y}px) translateY(-9px)`});
-    return{cx,cy,R,yaw,tilt,hot:3};
+    return{cx,cy,R,yaw,tilt,hot:3,back:p>.5};
   };
   g=mount($('.planet'),state);
   spin.o=drag(g.canvas,()=>Math.min(500,innerWidth*.6),()=>g.wake());
@@ -53,7 +53,7 @@ const phone=matchMedia('(max-width:820px)');
     const v=project(f,Y,tilt);
     here.style.opacity=clamp((v[2]-.2)/.3);here.style.transform=`translate(${cx+v[0]*R}px,${cy-v[1]*R}px) translateY(-14px)`;
     const city=cities.findIndex(c=>c[0]*f[0]+c[1]*f[1]+c[2]*f[2]>.9995);
-    return{cx,cy,R,yaw:Y,tilt,hot:city,focus:city<0?f:null};
+    return{cx,cy,R,yaw:Y,tilt,back:true,hot:city,focus:city<0?f:null};
   });
   spin=drag(g.canvas,()=>orb.clientWidth*.37,()=>g.wake());
   addEventListener('scroll',()=>{pick();g.wake()},{passive:true});pick();
@@ -105,7 +105,7 @@ document.addEventListener('click',e=>{
 }
 
 /* ---------- Живая аудитория, тот же источник, что у страницы /audience/ ---------- */
-fetch('/audience-data/audience.json',{credentials:'omit',cache:'no-cache'}).then(r=>r.ok?r.json():Promise.reject()).then(d=>{
+fetch('/audience-data/audience.json',{credentials:'same-origin',cache:'no-cache'}).then(r=>r.ok?r.json():Promise.reject()).then(d=>{
   const f=new Intl.NumberFormat('ru-RU'),ok=a=>['ok','stale'].includes(a.status)&&Number.isSafeInteger(a.followers);
   $$('[data-count]').forEach(el=>{const a=d.accounts.find(a=>a.kind==='personal'&&a.platform.toLowerCase()===el.dataset.count&&ok(a));if(a)el.textContent=f.format(a.followers)});
   if(Number.isSafeInteger(d.totals?.followers)&&d.totals.followers>0){$('[data-total]').textContent=f.format(d.totals.followers);$('.total').hidden=false;$('.nototal').hidden=true}
