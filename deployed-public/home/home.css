@@ -94,7 +94,8 @@ p{text-wrap:pretty}
 
 /* AI Class: заря */
 .dawn{position:relative;overflow-x:clip;z-index:6;background:var(--blue);color:var(--navy);margin-top:12vw;padding-block:clamp(16px,3vw,48px) var(--gap)}
-.dawn::before{content:"";position:absolute;left:-6%;right:-6%;bottom:calc(100% - 1px);height:12vw;background:var(--blue);border-radius:50% 50% 0 0/100% 100% 0 0;box-shadow:0 -3vw 9vw rgba(80,177,249,.4)}
+.dawn::before{content:"";position:absolute;left:-6%;right:-6%;bottom:calc(100% - 1px);height:12vw;background:var(--blue);border-radius:50% 50% 0 0/100% 100% 0 0}
+.dawn::after{content:"";position:absolute;z-index:-1;left:-16%;right:-16%;bottom:calc(100% - 14vw);height:34vw;background:radial-gradient(closest-side,rgba(80,177,249,.5) 60%,transparent);pointer-events:none}
 .dawn .wrap{position:relative}
 .aic-head{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:clamp(24px,5vw,88px);align-items:end}
 .aic-head h2{font-size:clamp(76px,14.6vw,248px);font-weight:800;letter-spacing:-.065em;line-height:.86;white-space:nowrap}
@@ -189,7 +190,7 @@ details p a{color:var(--ink);font-weight:500}
 .end{padding-block:var(--gap) 40px}
 .doors{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:clamp(24px,2vw,32px)}
 .door{padding:clamp(26px,3.6vw,60px);border-radius:6px;display:flex;flex-direction:column;align-items:flex-start;gap:22px}
-.door h2{font-size:clamp(34px,4.4vw,72px)}
+.door h2{font-size:clamp(25px,min(4.4vw + 14px,8.4vw),72px)}
 .door .btn,.door .acts{margin-top:auto}
 .door p{max-width:28em}
 .door-w{background:#16253B}
