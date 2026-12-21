@@ -1,4 +1,4 @@
-import{mount,drag,project,cities,vec}from'./globe.js?v=1';
+import{mount,drag,project,cities,vec}from'./globe.js?v=2';
 const $=(s,r=document)=>r.querySelector(s),$$=(s,r=document)=>[...r.querySelectorAll(s)];
 const clamp=(v,a=0,b=1)=>Math.min(b,Math.max(a,v)),mix=(a,b,t)=>a+(b-a)*t,ease=t=>t*t*(3-2*t),rad=Math.PI/180;
 const phone=matchMedia('(max-width:820px)');

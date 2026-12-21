@@ -44,7 +44,7 @@ p{text-wrap:pretty}
 /* Шапка */
 .top{position:fixed;inset:0 0 auto;z-index:50;color:#fff}
 .top::before{content:"";position:absolute;inset:0;background:var(--navy);opacity:0;transition:opacity .25s}
-.top.on::before{opacity:.985}
+.top.on::before{opacity:.996}
 .top .wrap{max-width:none}
 .top .wrap{position:relative;display:flex;align-items:center;gap:clamp(16px,2.2vw,36px);height:72px}
 .brand{display:flex;align-items:center;gap:12px;text-decoration:none;font-weight:650;min-height:44px;margin-right:auto}
