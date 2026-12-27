@@ -368,6 +368,13 @@
       "continue": true
     },
     {
+      "src": "/english/(.*)",
+      "headers": {
+        "Permissions-Policy": "camera=(), microphone=(self), geolocation=()"
+      },
+      "continue": true
+    },
+    {
       "src": "/english",
       "status": 301,
       "headers": {
